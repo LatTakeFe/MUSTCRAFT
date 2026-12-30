@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#206eb6"><title>MUSTCRAFT</title>
+<style>@@CSS@@</style></head>
+<body data-mode="title">
+@@ICONS@@
+<div id="scene"></div>
+<section id="title" aria-label="MUSTCRAFT 标题画面">
+ <div id="poster">
+  <img id="campusArt" src="@@COVER@@" draggable="false" alt="">
+  <button id="seal" aria-label="放大查看澳门科技大学校徽" title="澳門科技大學 · 意誠格物"><img id="emblem" draggable="false" src="@@CREST@@" alt="澳門科技大學校徽"></button>
+ </div>
+ <div id="dapple" aria-hidden="true"></div>
+ <h1>@@MARK@@</h1>
+ <div class="titleTools">
+  <button class="glass soundBtn" aria-label="关闭音效" title="音效"><svg><use href="#i-audio"/></svg></button>
+  <button class="glass fullBtn" aria-label="全屏" title="全屏"><svg><use href="#i-fs"/></svg></button>
+ </div>
+ <div id="startBox"><button id="start" class="play"><span class="spark"></span><svg><use href="#i-play"/></svg><span id="playLabel">开始游戏</span><span class="spark"></span></button>
+ <div id="load" hidden><div><i></i></div><span id="loadNote" role="status">准备校园</span></div>
+ </div>
+ <div id="titleInfo"><span>MUSTCRAFT <b>·</b> 0.6.0</span><span class="signature"><i>by</i> <strong>LatTakeFe</strong></span></div>
+ <div id="markZoom" hidden role="dialog" aria-label="澳門科技大學校徽"><button id="dismissSeal" aria-label="收起校徽"><svg><use href="#i-close"/></svg></button><img alt="校徽 · 意誠格物"></div>
+</section>
+<script>
+'use strict';
+window.portraitQuery=matchMedia('(orientation:portrait) and (any-pointer:coarse), (orientation:portrait) and (max-width:560px)');
+window.syncDirection=()=>{
+ const blocked=window.portraitQuery.matches;
+ document.getElementById('rotateNotice').hidden=!blocked;
+ for (const k of ['title','scene','hud','photo','panels'])document.getElementById(k).inert=blocked;
+ window.pauseForTurn?.(blocked)
+};
+window.firstLaunch={clicked:false,ready:false,failed:false};
+(()=>{
+ const q=s=>document.querySelector(s),b=q('#start'),z=q('#markZoom'),t=window.firstLaunch;
+ function inspect(on){z.hidden=!on;if(on){z.querySelector('img').src=q('#emblem').src;q('#dismissSeal').focus()}else q('#seal').blur()}
+ q('#seal').onclick=()=>inspect(true);z.onclick=()=>inspect(false);
+ b.onclick=()=>{if(t.failed){location.reload();return}if(t.clicked)return;t.clicked=true;window.startAudio?.();b.blur();if(t.ready){window.enterGame();return}b.hidden=true;q('#load').hidden=false;window.requestWorld?.()};
+ addEventListener('keydown',e=>{if(document.body.dataset.mode!=='title'||window.portraitQuery.matches)return;
+  if(!z.hidden){if(e.code==='Escape'||e.code==='Enter'){e.preventDefault();inspect(false)}return}
+  if((e.code==='Enter'||e.code==='Space')&&!e.repeat&&(!document.activeElement?.matches('button')||document.activeElement===b)){e.preventDefault();b.click()}
+ });
+ window.openArt=inspect;
+})();
+</script>
+<main id="hud" hidden>
+ <div id="compass"><div id="compassTape"></div><span></span></div>
+ <button id="miniWrap" aria-label="校园地图" title="地图与传送  M"><canvas id="mini" width="336" height="336"></canvas><em>北</em><kbd>M</kbd></button>
+ <button id="place" title="打开地图"><svg><use href="#i-pin"/></svg><span></span></button>
+ <div id="tools">
+  <button id="weather" title="校园时间  T" aria-label="校园时间"><svg><use href="#i-sun"/></svg><span id="clockFace">10:15</span><kbd>T</kbd></button>
+  <button id="heroBtn" title="角色外观  C" aria-label="角色外观"><svg><use href="#i-user"/></svg><kbd>C</kbd></button>
+  <button id="journalBtn" aria-label="探索手册和相册" title="探索手册和相册  J"><svg><use href="#i-quest"/></svg><kbd>J</kbd></button>
+  <button id="photoBtn" aria-label="拍照" title="拍照  P"><svg><use href="#i-camera"/></svg><kbd>P</kbd></button>
+  <button id="menuBtn" aria-label="游戏菜单" title="游戏菜单  Esc"><svg><use href="#i-menu"/></svg></button>
+ </div>
+ <div id="aim"></div>
+ <div id="navTag" hidden><svg><use href="#i-plane"/></svg><span></span><button id="cancelNav" title="结束导航" aria-label="结束导航"><svg><use href="#i-close"/></svg></button></div>
+ <div id="way" hidden><b><svg><use href="#i-plane"/></svg></b><span></span></div>
+ <button id="action" class="action" hidden><kbd>E</kbd><span></span><svg><use href="#i-right"/></svg></button>
+ <div id="keyHelp"><span><kbd>WASD</kbd>移动</span><span><kbd>Shift</kbd>跑步</span><span><kbd>空格</kbd>跳跃</span><span><kbd>V</kbd>视角</span><span id="mouseHint">拖动转向 · 单击锁定鼠标</span></div>
+ <div id="walkMode"><button id="perspective" title="切换第一、第三人称  V"><svg><use href="#i-view"/></svg><span>第一人称</span></button></div>
+ <div id="touch"><div id="stick"><div id="nub"></div></div><button id="dash" class="glass" aria-label="跑步"><svg><use href="#i-run"/></svg></button><button id="jump" class="glass" aria-label="跳跃"><svg><use href="#i-jump"/></svg></button></div>
+ <div id="skyHelp" hidden>拖动环顾　滚轮缩放　双击校园落地 <button id="land">返回地面</button></div>
+ <div id="arrival" hidden><i></i><strong></strong><small></small></div>
+</main>
+<section id="photo" hidden>
+ <div id="thirds" hidden></div><div id="finder"><i></i><i></i><i></i><i></i></div>
+ <div class="cameraTop"><button class="glass" id="photoBack" title="退出拍照" aria-label="退出拍照"><svg><use href="#i-back"/></svg></button><span id="lensInfo"></span><span class="stretch"></span><button id="cameraTime" class="glass" aria-label="校园时间" title="调整时间 T"><svg><use href="#i-sun"/></svg></button><button id="grid" class="glass" title="三分线" aria-label="三分线"><svg><use href="#i-grid"/></svg></button></div>
+ <div class="cameraBottom"><div class="photoPills" id="filters"></div>
+ <div id="shootBar"><button id="reviewPhoto" class="glass" aria-label="打开相册"><svg><use href="#i-album"/></svg></button><button id="shutter" aria-label="拍摄照片" title="拍照  空格"></button><button id="selfie" aria-label="切换自拍与取景" title="切换自拍与取景"><svg><use href="#i-swap"/></svg></button></div></div>
+ <div id="zoomBar"><button id="zoomMore" aria-label="拉近"><svg><use href="#i-plus"/></svg></button><b id="focusText">1×</b><button id="zoomLess" aria-label="拉远"><svg><use href="#i-minus"/></svg></button></div>
+ <span id="subject" hidden></span>
+</section>
+<div id="panels" hidden>
+ <section id="chronos" hidden role="dialog" aria-modal="true" aria-labelledby="timeTitle">
+  <div class="timeHead"><h2 id="timeTitle">校园时间</h2><button id="timeCancel" title="取消调整  Esc" aria-label="取消调整"><svg><use href="#i-close"/></svg></button></div>
+  <div class="readRow"><button id="timeBack" aria-label="倒退十五分钟"><svg><use href="#i-back"/></svg></button><div class="watch"><span id="timeGlyph"><svg><use href="#i-sun"/></svg></span><strong id="skyRead">10:15</strong><span id="timePeriod">上午</span></div><button id="timeNext" aria-label="前进十五分钟"><svg><use href="#i-right"/></svg></button></div>
+  <div class="railDay"><input id="timeSeek" type="range" aria-label="调整校园时间" min="0" max="1439" step="1" value="615"><div><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div>
+  <div id="dayStops" class="clockOptions" role="group" aria-label="时段"><button data-minute="370">清晨</button><button data-minute="735">正午</button><button data-minute="1095">黄昏</button><button data-minute="1320">深夜</button></div>
+  <div class="clockGroup"><b>天气</b><div id="skyType" class="clockOptions"><button data-cloud="0"><svg><use href="#i-sun"/></svg>晴朗</button><button data-cloud="1"><svg><use href="#i-cloud"/></svg>阴天</button></div></div>
+  <div class="rateHead"><b>时间流速</b><span id="clockHint"></span></div>
+  <div id="dayRate" class="clockOptions" role="group" aria-label="时间流速"><button data-rate="0">固定</button><button data-rate="60">慢速</button><button data-rate="24">标准</button><button data-rate="6">快速</button><button data-rate="-1">澳门</button></div>
+  <button id="timeDone"><svg><use href="#i-check"/></svg>确定</button>
+ </section>
+ <section id="atlas" class="panel" hidden role="dialog" aria-label="校园地图">
+  <div class="mapPaper"><canvas id="map" aria-label="可拖动、缩放和点选位置的校园地图"></canvas>
+   <div class="mapBtnStack"><button id="mapPlus" aria-label="放大地图"><svg><use href="#i-plus"/></svg></button><button id="mapMinus" aria-label="缩小地图"><svg><use href="#i-minus"/></svg></button><button id="mapFocus" aria-label="定位自己"><svg><use href="#i-target"/></svg></button><button id="mapReset" aria-label="查看全图"><svg><use href="#i-fit"/></svg></button></div>
+   <button id="floorTitle" hidden aria-label="返回校园全图"><svg><use href="#i-back"/></svg><span></span></button>
+   <button id="exitRoute" hidden><svg><use href="#i-route"/></svg>导航到出口</button>
+   <button class="mapFly" id="flyBtn"><svg><use href="#i-fly"/></svg>鸟瞰校园</button>
+  </div>
+  <aside id="mapSidebar"><header><svg><use href="#i-map"/></svg><h2>校园地图</h2><span class="stretch"></span><button class="close" aria-label="关闭地图"><svg><use href="#i-close"/></svg></button></header>
+  <label class="search"><svg><use href="#i-search"/></svg><input type="search" id="query" aria-label="搜索地点" placeholder="搜索楼号或校园地标" autocomplete="off"></label>
+  <div id="tabs" class="tabs"><button data-tab="all" class="on">全部</button><button data-tab="new">新区域</button><button data-tab="photo">打卡点</button></div>
+  <div id="list"></div><div id="pin"><strong>在地图上选择落点</strong><small>选择地标，或点选图中的可走位置</small></div>
+  <div id="chosen" hidden><div><strong id="chosenTitle"></strong><small id="chosenInfo"></small></div><div class="actions"><button id="routeTo" class="secondary"><svg><use href="#i-route"/></svg>导航</button><button id="teleport" class="primary"><svg><use href="#i-plane"/></svg>传送</button></div></div>
+  </aside></section>
+ <section id="menu" class="panel sheet" hidden role="dialog" aria-label="游戏菜单">
+  <header><svg><use href="#i-menu"/></svg><h2>游戏菜单</h2><span class="stretch"></span><span class="signature"><i>by</i> <strong>LatTakeFe</strong></span><button class="close" aria-label="关闭菜单"><svg><use href="#i-close"/></svg></button></header>
+  <div class="menuContent">
+   <button id="resume" class="primary"><svg><use href="#i-play"/></svg>继续游戏</button>
+   <div id="menuGrid"></div>
+   <div id="controlList"></div>
+   <div class="two"><button id="backHome" class="line"><svg><use href="#i-home"/></svg>返回标题</button><button class="fullBtn line" aria-label="全屏"><svg><use href="#i-fs"/></svg><span>全屏</span></button><button class="soundBtn line"><svg><use href="#i-audio"/></svg><span>音效</span></button></div>
+   <div id="saveInfo"></div>
+   <p id="mapCredit">非官方校园项目　·　地图数据 © <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer" target="_blank">OpenStreetMap 贡献者</a> (ODbL)</p>
+  </div>
+ </section>
+ <section id="settings" class="panel sheet" hidden role="dialog" aria-label="游戏设置"><header><svg><use href="#i-tune"/></svg><h2>游戏设置</h2><span class="stretch"></span><span class="signature"><i>by</i> <strong>LatTakeFe</strong></span><button class="close" aria-label="关闭设置"><svg><use href="#i-close"/></svg></button></header><div class="menuContent" id="prefs"></div></section>
+ <section id="journal" class="panel sheet" hidden role="dialog" aria-label="探索手册"><header><svg><use href="#i-quest"/></svg><h2>探索手册</h2><span class="stretch"></span><button class="close" aria-label="关闭手册"><svg><use href="#i-close"/></svg></button></header>
+ <div class="tabs" id="bookTabs"><button class="on" data-book="tour">校园打卡</button><button data-book="album">我的相册</button></div><div id="pages"></div></section>
+ <section id="viewer" hidden role="dialog" aria-label="查看照片"><div id="print"><img id="printPic" alt="游戏内拍摄的照片"><div id="printFoot"><strong></strong><span></span></div></div><div class="actions"><button id="closePrint" class="secondary">返回</button><button id="deletePic" class="secondary" aria-label="删除照片" title="删除照片"><svg><use href="#i-delete"/></svg></button><button id="savePic" class="primary"><svg><use href="#i-download"/></svg>保存原图</button></div></section>
+ <section id="dresser" class="panel" hidden role="dialog" aria-label="角色外观"><div id="studio"><canvas id="model3d" aria-label="拖动旋转角色预览"></canvas><button id="headshot"><svg><use href="#i-search"/></svg><span>面部特写</span></button></div><aside><header><svg><use href="#i-user"/></svg><h2>角色外观</h2><span class="stretch"></span><button class="close" aria-label="取消修改"><svg><use href="#i-close"/></svg></button></header><div id="styleList"></div><div class="actions"><button class="secondary" id="restoreLook">还原</button><button class="primary" id="saveLook"><svg><use href="#i-check"/></svg>保存外观</button></div></aside></section>
+</div>
+<section id="rotateNotice" hidden aria-label="横屏游玩"><svg viewBox="0 0 86 70" role="img" aria-label="旋转手机"><rect x="14" y="24" width="58" height="32" rx="6"/><path d="M65 36v8M18 16Q41 -5 64 16m-9 1 10 0-1-10M67 63Q42 77 21 63m7-1h-8v7"/></svg><strong>请将手机横过来游玩</strong><span>MUSTCRAFT</span></section>
+<div id="toast" role="status" hidden></div><div id="flash"></div><div id="veil"></div>
+<script>syncDirection();portraitQuery.addEventListener('change',syncDirection);</script>
+<!-- @@NOTICE@@ -->
+<script>@@THREE@@</script>
+<script>@@ENGINE@@</script>
+<script>const BAG=@@DATA@@;let B64='@@WORLD@@';</script>
+<script>@@GAME@@</script>
+</body></html>

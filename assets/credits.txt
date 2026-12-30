@@ -1,0 +1,10 @@
+MUSTCRAFT 0.6.0 by LatTakeFe
+Independent, unofficial campus game. Not endorsed by Macau University of Science and Technology.
+Game and campus model based on the author's MUST-Campus project.
+Map data © OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright
+The early terrain model used Terrarium elevation tiles. https://registry.opendata.aws/terrain-tiles/
+Surface textures, foliage and skies from Poly Haven (CC0). https://polyhaven.com/license
+University emblem © Macau University of Science and Technology. The title and Block R
+use the crest in https://portal.dsedj.gov.mo/webdsejspace/site/ees/uploads/U08_guide.pdf#page=1
+The title illustration was created with OpenAI ImageGen using campus references.
+See THIRD_PARTY.md in the source package for details. The Three.js MIT notice follows.

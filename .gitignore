@@ -1,0 +1,42 @@
+# Build outputs
+/MUSTCRAFT.html
+/MUSTCRAFT.partial
+/index.html
+/dist/
+/pages/
+/release/
+*.partial
+
+# Local work, QA captures and non-distributable study material
+/campus/
+/ref/
+/model/
+/work/
+/outputs/
+/qa/screens/
+/qa/venues/
+*.blend
+*.blend[0-9]*
+*.blend@
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.zip
+*.7z
+
+# Workstation settings and credentials
+.DS_Store
+._*
+Thumbs.db
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+.idea/
+.vscode/
