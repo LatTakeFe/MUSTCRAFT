@@ -53,6 +53,7 @@ function openSettings(){
   const onOff=[[true,'开'],[false,'关']];
   row('画面质量','quality',[['low','流畅'],['auto','均衡'],['high','精细']],pictureQuality);
   row('画面风格','style',[['summer','晴夏'],['natural','自然']],()=>campusClock.refresh());
+  row('显示校园学生','students',onOff,()=>drawWorld(0));
   row('视角灵敏度','sense',[[.65,'低'],[1,'标准'],[1.45,'高']]);
   row('步行起伏','bob',onOff);
   row('操作提示','hints',onOff,()=>{S.showHelp=performance.now()+10000;updateContext()});

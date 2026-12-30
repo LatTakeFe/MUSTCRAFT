@@ -73,7 +73,10 @@ async function createWorld(){
   progress(3);await waitForPaint();
   const data=await CampusRenderer.decode(progress);
   await waitForPaint();
-  G=new Grounds(data.meta.map,BAG.contacts).useGraph(BAG.nav);
+  const world=data.meta.map;
+  // Older bundles put stationary pedestrian cylinders in the collision map.
+  if(world.people){world.npcStarts??=world.people;delete world.people}
+  G=new Grounds(world,BAG.contacts).useGraph(BAG.nav);
   E=new CampusRenderer($('scene'),data.meta);
   gameCanvas=E.canvas;
   gameCanvas.addEventListener('webglcontextlost',ev=>{
@@ -88,6 +91,7 @@ async function createWorld(){
   replaceAvatar();
   gameView=new GameView(); photo=new PhotoMode();
   initInterface();bindControls();pictureQuality();campusClock.init();
+  E.life=new CampusLife();
   const spawn=atlas.lookup.N;
   pointPlayer(spawn);
   progress(91);await waitForPaint();
@@ -112,6 +116,7 @@ window.requestWorld=()=>{
 function tick(now){
   const elapsed=Math.max(0,(now-previousTime)/1000);
   const dt=Math.min(.12,elapsed);previousTime=now;
+  sfx.campus?.update(now);
   if(S.ready&&allowed()&&S.mode!=='title'){
     S.age+=dt;
     campusClock.update(elapsed,now);
@@ -124,6 +129,7 @@ function tick(now){
       if(!S.air&&S.lastMoving&&P.speed<.01){S.lastMoving=false;mark()}
       if(P.speed>.01)S.lastMoving=true;
     }
+    if(!S.air)E.life.step(dt,now);
     if(S.dirty || (!S.air&&E.pond.animate(now)) || (S.mode==='play'&&!S.air&&prefs.third&&now-S.lastRender>88)){
       S.dirty=false;drawWorld(dt);
       S.lastRender=now;frames++;

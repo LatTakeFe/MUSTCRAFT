@@ -2,13 +2,27 @@
 
 # MUSTCRAFT 的一天 · A day on campus
 
-**LatTakeFe · v0.6.0**　/　[素材来源 · Credits](../THIRD_PARTY.md)
+**LatTakeFe · v0.7.0**　/　[下载游戏 · Download](https://github.com/LatTakeFe/MUSTCRAFT/releases/tag/v0.7.0)　/　[素材来源 · Credits](../THIRD_PARTY.md)
 
-以下 18 张图均来自离线浏览器游戏。部分画面隐藏了操作界面，火箭照片从游戏相册导出。标题画面使用插画，横屏画面来自触控模拟。点击任意图片可打开原图。
+以下 24 张图均来自离线浏览器游戏，包含本版新拍的 12 张图，以及 0.6.0 的校园风景和相册照片。部分画面隐藏了操作界面，火箭照片从游戏相册导出。标题画面使用插画，横屏画面来自触控模拟。点击任意图片可打开原图。
 
-All 18 images come from the offline game. Some views have the HUD hidden. The rocket photo was exported from the in-game album. The title uses an illustration, and the touch layout was captured in landscape emulation. Select an image to view it at full size.
+These 24 images include 12 new captures from v0.7.0 alongside campus views and an album photo from v0.6.0. Some views have the HUD hidden. The rocket photo was exported from the in-game album. The title uses an illustration, and the touch layout was captured in landscape emulation. Select an image to view it at full size.
 
 [![越过看台，俯瞰校园 · Campus from above](screenshots/campus.jpg)](screenshots/campus.jpg)
+
+## 校园里的同学 · Campus life
+
+| 八套搭配 · Eight looks | 面部特写 · Facial features |
+| --- | --- |
+| [![角色外观 · Wardrobe](screenshots/presets.jpg)](screenshots/presets.jpg) | [![五官与配饰 · Face and accessories](screenshots/portrait.jpg)](screenshots/portrait.jpg) |
+
+| 餐亭边的同学 · Students in the courtyard | 商店门前自拍 · A selfie by the shops |
+| --- | --- |
+| [![午间庭院 · The courtyard at noon](screenshots/students.jpg)](screenshots/students.jpg) | [![自拍时路过的同学 · Passing classmates](screenshots/selfie.jpg)](screenshots/selfie.jpg) |
+
+| J 座分层地图 · Block J floor plan | P、J 座路口 · The junction by Blocks P and J |
+| --- | --- |
+| [![体育馆楼层图 · Gym map](screenshots/gym-map.jpg)](screenshots/gym-map.jpg) | [![斑马线与黄框 · Crossings and box markings](screenshots/crossing.jpg)](screenshots/crossing.jpg) |
 
 ## 从 N 座出发 · Starting at Block N
 
@@ -26,9 +40,9 @@ All 18 images come from the offline game. Some views have the HUD hidden. The ro
 | --- | --- |
 | [![08:25 的广场 · Library Square at 08:25](screenshots/morning.jpg)](screenshots/morning.jpg) | [![19:18 的广场 · Library Square at 19:18](screenshots/night.jpg)](screenshots/night.jpg) |
 
-| 把时间调到黄昏 · Setting the clock to dusk | 从地图找拍照点 · Finding photo stops |
+| 把时间调到黄昏 · Setting the clock to dusk | 地图与步行距离 · Walking distances |
 | --- | --- |
-| [![把时间调到黄昏 · Setting the clock to dusk](screenshots/clock.jpg)](screenshots/clock.jpg) | [![从地图找拍照点 · Finding photo stops](screenshots/campus-map.jpg)](screenshots/campus-map.jpg) |
+| [![把时间调到黄昏 · Setting the clock to dusk](screenshots/clock.jpg)](screenshots/clock.jpg) | [![地图与步行距离 · Walking distances](screenshots/campus-map.jpg)](screenshots/campus-map.jpg) |
 
 ## 穿过校园 · Across campus
 

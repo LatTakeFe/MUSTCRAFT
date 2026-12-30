@@ -3,7 +3,7 @@
 </p>
 
 <h1 align="center"><img src="src/wordmark.svg" width="380" alt="MUSTCRAFT"></h1>
-<p align="center"><strong>澳门科技大学校园探索游戏</strong><br>by <strong>LatTakeFe</strong>　·　v0.6.0　·　非官方作品</p>
+<p align="center"><strong>澳门科技大学校园探索游戏</strong><br>by <strong>LatTakeFe</strong>　·　v0.7.0　·　非官方作品</p>
 
 [![游戏内鸟瞰校园，田径场位于教学楼、看台和体育馆之间](docs/screenshots/campus.jpg)](docs/screenshots/campus.jpg)
 
@@ -11,11 +11,11 @@
 
 MUSTCRAFT 是一款单人 3D 浏览器游戏。你可以自由走动、跑跳、换装、拍照，在 **117 个地图落点**之间导航或传送，沿途收集 **11 枚摄影印记**。
 
-**[看 18 张实机图](docs/GALLERY.md)**　·　[游戏封面](docs/screenshots/title.jpg)　·　[校园地图](docs/screenshots/campus-map.jpg)　·　[素材与署名](THIRD_PARTY.md)
+**[下载游戏](https://github.com/LatTakeFe/MUSTCRAFT/releases/download/v0.7.0/MUSTCRAFT.html)**　·　[版本说明与校验文件](https://github.com/LatTakeFe/MUSTCRAFT/releases/tag/v0.7.0)　·　[24 张实机图](docs/GALLERY.md)　·　[校园地图](docs/screenshots/campus-map.jpg)　·　[素材与署名](THIRD_PARTY.md)
 
 ## 开始游戏
 
-如果你拿到的是 **`MUSTCRAFT.html`**，用支持 WebGL 2 的桌面浏览器打开，点「开始游戏」。约 72 MiB 的单个文件包含整个游戏，保存到本地后可以离线玩。推荐在开启硬件加速的 Chrome 中体验。
+下载 **`MUSTCRAFT.html`**，用支持 WebGL 2 的桌面浏览器打开，点「开始游戏」。这个 73.1 MiB 的文件包含整座校园和音效，保存到本地后可以离线玩。推荐开启 Chrome 的硬件加速。升级前可先导出喜欢的照片，继续用原浏览器从原路径打开新版，有助于保留本机进度。
 
 如果你拿到的是**源码**，在仓库根目录执行以下命令。构建只需要 Python 3.9 或更高版本。
 
@@ -24,6 +24,16 @@ python3 build.py
 ~~~
 
 打开新生成的 `MUSTCRAFT.html`。游戏界面为简体中文，手机请横屏，左侧摇杆移动，右侧滑动转向。
+
+## v0.7.0 · 在校园里遇见同学
+
+| 按 C 试试八套搭配 | 在 P 座商店门前自拍 |
+| --- | --- |
+| [![角色搭配、发型和服装](docs/screenshots/presets.jpg)](docs/screenshots/presets.jpg) | [![自拍时同学从身后走过](docs/screenshots/selfie.jpg)](docs/screenshots/selfie.jpg) |
+
+- **换装和拍照**　从八套搭配开始，调整五官、发型、衣服和配饰等 17 类选项。校园里的 149 名同学会在各自附近走动、停留和让路。取景、自拍时他们照常行走。想拍空景，可在游戏设置中关闭「显示校园学生」。
+- **按路线看距离**　按 `M` 展开数字标记，按六类地点筛选，或查看 J、N、P、R 座的分层图。列表显示实际步行路线长度，从出生点走到 I 座看台上层约 324 米。跨楼导航会一直指向所选目的地。
+- **沿途听一听**　树下有风声和鸟鸣，池边有水声，入夜后能听到虫鸣。脚步声随六种地面变化。经过 [P、J 座路口](docs/screenshots/crossing.jpg) 时，也可以看看修整后的斑马线、黄框和转弯支路。
 
 ## 第一圈怎么走
 
@@ -66,16 +76,17 @@ python3 build.py
 
 ## 开发与检查
 
-`src/` 包含界面、人物与玩法，`engine/` 负责 WebGL 渲染与碰撞，`assets/` 提供打包后的校园场景、贴图和导航数据。构建使用这些现成资源，无需 Blender、原始采集资料或 npm 安装。
+`src/` 包含界面、人物与玩法，`engine/` 负责 WebGL 渲染与碰撞，`assets/` 提供打包后的校园场景、贴图、音效和导航数据。构建使用这些现成资源，无需 Blender、原始采集资料或 npm 安装。
 
 ~~~sh
 # 额外安装 Node.js 18+ 后，检查脚本、跳跃、楼梯、门口与车道，并生成游戏
 python3 build.py --check
+node qa/itineraries.cjs
 
 # 将静态站点入口写进独立目录
 python3 build.py -o dist/index.html
 ~~~
 
-**v0.6.0** 加入连续昼夜循环、澳门时间和拍照时刻记录，并更新 N 座广场绿化、锦鲤池倒影及 F 至 O 车道两侧细节。
+安装 Python Playwright 和 Chrome 或 Playwright Chromium 后，可用 `python3 qa/playtest.py` 在离线浏览器中检查单文件游戏，用 `python3 qa/walking_distances.py --fallback` 核对导航距离及备用计算方式。
 
 由 **LatTakeFe** 独立制作，与澳门科技大学无官方隶属或背书关系。地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)（ODbL）。[第三方素材及使用说明](THIRD_PARTY.md)

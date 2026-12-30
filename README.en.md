@@ -3,7 +3,7 @@
 </p>
 
 <h1 align="center"><img src="src/wordmark.svg" width="380" alt="MUSTCRAFT"></h1>
-<p align="center"><strong>Explore the campus of Macau University of Science and Technology</strong><br>by <strong>LatTakeFe</strong>　·　v0.6.0　·　Unofficial fan project</p>
+<p align="center"><strong>Explore the campus of Macau University of Science and Technology</strong><br>by <strong>LatTakeFe</strong>　·　v0.7.0　·　Unofficial fan project</p>
 
 [![An in-game aerial view of the running track, stands and campus buildings](docs/screenshots/campus.jpg)](docs/screenshots/campus.jpg)
 
@@ -11,11 +11,11 @@ Start in Library Square, follow the wooden deck past the koi pond and look for t
 
 MUSTCRAFT is a single-player 3D browser game. Explore on foot, change your outfit, jump onto low walls and take photos. Follow walking routes or fast travel to **117 destinations** and collect **11 photo stamps** along the way.
 
-**[Browse 18 screenshots](docs/GALLERY.md)**　·　[Title screen](docs/screenshots/title.jpg)　·　[Campus map](docs/screenshots/campus-map.jpg)　·　[Credits](THIRD_PARTY.md)
+**[Download the game](https://github.com/LatTakeFe/MUSTCRAFT/releases/download/v0.7.0/MUSTCRAFT.html)**　·　[Release notes and checksum](https://github.com/LatTakeFe/MUSTCRAFT/releases/tag/v0.7.0)　·　[24 screenshots](docs/GALLERY.md)　·　[Campus map](docs/screenshots/campus-map.jpg)　·　[Credits](THIRD_PARTY.md)
 
 ## Play
 
-**Have `MUSTCRAFT.html`?** Open it in a desktop browser that supports WebGL 2 and select **开始游戏** (Start game). The entire game fits in a single file of about 72 MiB. Save it locally to play offline. Chrome with hardware acceleration enabled is recommended.
+Download **`MUSTCRAFT.html`**, open it in a desktop browser that supports WebGL 2 and select **开始游戏** (Start game). The 73.1 MiB file includes the entire campus and its sounds. Save it locally to play offline. We recommend Chrome with hardware acceleration enabled. When upgrading, export your favorite photos first. Using the same browser and file path helps preserve local progress.
 
 **Have the source?** From the repository root, run this command with Python 3.9 or later.
 
@@ -24,6 +24,16 @@ python3 build.py
 ~~~
 
 Open the generated `MUSTCRAFT.html` file. The in-game interface is in Simplified Chinese. On a phone, turn the screen sideways, move with the left stick and swipe on the right to look around.
+
+## v0.7.0 · Meet your classmates
+
+| Press C to try eight looks | Take a selfie outside Block P |
+| --- | --- |
+| [![Outfits and hairstyles](docs/screenshots/presets.jpg)](docs/screenshots/presets.jpg) | [![Students walking past during a selfie](docs/screenshots/selfie.jpg)](docs/screenshots/selfie.jpg) |
+
+- **Make the character your own.** Start with one of eight looks and customize 17 categories, including facial features, hair, clothes and accessories. The 149 students around campus walk, pause and give way. They keep moving while you frame a shot. Turn off **显示校园学生** in settings for a clear view.
+- **Plan your walk.** Press `M` to expand numbered markers, filter by six categories or explore floor plans for Blocks J, N, P and R. Distances follow the walking route. The upper stands in Block I are about 324 m from the starting point. Directions stay active through intermediate doors.
+- **Listen along the way.** Hear leaves rustle, birds call, water ripple and crickets chirp at night. Footsteps change across six surfaces. Look for the updated crossings, box markings and turning lane at the [Block P and J junction](docs/screenshots/crossing.jpg).
 
 ## Your first lap
 
@@ -66,16 +76,17 @@ A standard day lasts 24 minutes. You can also freeze time, choose clear or overc
 
 ## Build and test
 
-`src/` contains the interface, character and gameplay. `engine/` handles WebGL rendering and collisions. `assets/` contains the compiled campus, textures and navigation data. These assets are ready to use. Building requires no Blender installation, fieldwork archive or npm install.
+`src/` contains the interface, character and gameplay. `engine/` handles WebGL rendering and collisions. `assets/` contains the compiled campus, textures, sounds and navigation data. These assets are ready to use. Building requires no Blender installation, fieldwork archive or npm install.
 
 ~~~sh
 # With Node.js 18+ installed, test movement, stairs, doors and roads before building
 python3 build.py --check
+node qa/itineraries.cjs
 
 # Build a static site entry point in a separate folder
 python3 build.py -o dist/index.html
 ~~~
 
-**v0.6.0** adds a continuous day and night cycle, Macau time and in-game timestamps for photos. This version also updates the planting around Block N, pond reflections and the road between Blocks F and O.
+With Python Playwright and Chrome or Playwright Chromium installed, run `python3 qa/playtest.py` for an offline browser test. Run `python3 qa/walking_distances.py --fallback` to check route lengths and the fallback calculation.
 
 Created by **LatTakeFe**. This independent project is not affiliated with or endorsed by Macau University of Science and Technology. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL). [Third-party materials and usage notes](THIRD_PARTY.md)

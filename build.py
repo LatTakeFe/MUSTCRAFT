@@ -11,23 +11,22 @@ def main():
  ap.add_argument('-o','--output',type=Path,default=root/'MUSTCRAFT.html')
  ap.add_argument('--check',action='store_true')
  args=ap.parse_args()
- js=['src/core.js','src/time.js','src/avatar.js','src/levels.js','src/map.js','src/player.js','src/camera.js','src/interface.js','src/input.js','src/main.js']
+ js=['src/core.js','src/soundscape.js','src/time.js','src/avatar.js','src/levels.js','src/map.js','src/player.js','src/camera.js','src/life.js','src/interface.js','src/input.js','src/main.js']
  engine=['engine/walkmesh.js','engine/finishes.js','engine/reflection.js','engine/visibility.js','engine/water.js','engine/venues.js','engine/daylight.js','engine/engine.js']
  if not read('src/main.js').strip():
   raise ValueError('Missing MUSTCRAFT entry point')
  if args.check:
   for p in engine+js:subprocess.run(['node','--check',str(root/p)],check=True)
   subprocess.run(['node',str(root/'bake-contacts.cjs'),'--check'],check=True)
-  subprocess.run(['node',str(root/'qa/physics.cjs')],check=True)
-  subprocess.run(['node',str(root/'qa/survey.cjs')],check=True)
-  subprocess.run(['node',str(root/'qa/venues.cjs')],check=True)
-  subprocess.run(['node',str(root/'qa/connections.cjs')],check=True)
+  for check in ('physics','survey','venues','connections','roads','next/venues/check'):
+   subprocess.run(['node',str(root/'qa'/(check+'.cjs'))],check=True)
  contacts=json.loads(read('assets/contacts.json'))
  if contacts['mesh']!=hashlib.sha256((root/'assets/campus.bin').read_bytes()).hexdigest():
   raise ValueError('The model changed. Run node bake-contacts.cjs to measure its landing surfaces.')
  data=read('assets/game-data.json').rstrip()
  if not data.endswith('}'): raise ValueError('Invalid game-data.json')
- data=data[:-1]+',"contacts":'+read('assets/contacts.json').strip()+'}'
+ audio={k:encode(f'assets/audio/{k}.mp3') for k in ('canopy','night','pond','sole')}
+ data=data[:-1]+',"contacts":'+read('assets/contacts.json').strip()+',"audio":'+json.dumps(audio)+'}'
  tpl=read('src/game.html')
  titles=read('src/wordmark.svg')
  # Hero is independent of the engine. The browser can paint it before parsing the city.

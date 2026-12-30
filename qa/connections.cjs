@@ -10,6 +10,40 @@ const net=new Network(g,Grounds),doors=net.ports.filter(p=>p.walk),rates=[15,30,
 assert.deepEqual(doors.map(p=>p.id).sort(),['JGT','JWG','P2G','RCT','RNO','RSO']);
 assert.deepEqual(net.ports.filter(p=>!p.walk).map(p=>p.id),['NXO']);
 assert.equal(net.surfaces.get('NRT').level.kind,'terrace');
+// A door can be stepped through deliberately, but a leg on one side of it
+// must never use its transfer rectangle as a shortcut. Check both sides.
+for(const surface of [g,...net.surfaces.values()])for(const door of surface.passages||[]){
+ const {X,Y,c,s,id}=door;
+ assert.ok(surface.routeLine(X-.28*c,Y-.28*s,X,Y),id+' inaccessible sill');
+ assert.ok(!surface.routeLine(X-.28*c,Y-.28*s,X+.28*c,Y+.28*s),id+' through-door shortcut');
+ const {sx,sy,nx,step,links}=surface.net;
+ const ix=Math.round((X-sx)/step),iy=Math.round((Y-sy)/step);
+ const offsets=[1,-1,nx,-nx,nx+1,nx-1,-nx+1,-nx-1];
+ const point=i=>[sx+i%nx*step,sy+Math.floor(i/nx)*step];
+ for(let j=iy-8;j<=iy+8;j++)for(let i=ix-8;i<=ix+8;i++){
+  const k=j*nx+i;
+  for(let d=0;d<8;d++)if(links[k]&(1<<d)){
+   const [x,y]=point(k),[u,v]=point(k+offsets[d]);
+   for(let n=0;n<=24;n++)
+    assert.ok(!surface.passage(x+(u-x)*n/24,y+(v-y)*n/24,surface.radius),id+' graph edge crosses door')
+  }
+ }
+}
+// Previously the direct leg from this pavement to JA entered R's north
+// lobby. Walk the entire returned polyline in both directions.
+const ja=require('../assets/game-data.json').places.find(q=>q[0]==='JA').slice(3,5);
+for(const pair of [[[116,63.5611],ja],[ja,[116,63.5611]]]){
+ const path=g.route(...pair),p=new Walker(g);p.warp(...pair[0]);
+ assert.ok(path&&path.length>1);
+ for(const [x,y]of path.slice(1)){
+  const a=p.x,b=p.y,n=Math.ceil(Math.hypot(x-a,y-b)/.024);
+  for(let k=1;k<=n;k++){
+   const u=a+(x-a)*k/n,v=b+(y-b)*k/n;
+   g.move(p,u-p.x,v-p.y);p.z=p.h;
+   assert.ok(p.surface===g&&!p.lastPassage&&Math.hypot(p.x-u,p.y-v)<.00001,'JA outdoor leg at '+[u,v])
+  }
+ }
+}
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 let maxStep=0,maxSeam=0,crossings=0,checks=0,rises=0,maxDisplacement=0;
 function traverse(p,points,label){

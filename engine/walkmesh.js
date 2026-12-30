@@ -308,7 +308,7 @@ class Grounds {
   const root=Math.round((y-sy)/step)*nx+Math.round((x-sx)/step);
   for(let d of [0,-1,1,nx,-nx,nx+1,nx-1,-nx-1,-nx+1]){
    let i=root+d;
-   if(links[i]&&this.line(x,y,sx+i%nx*step,sy+Math.floor(i/nx)*step))return true
+   if(links[i]&&this.routeLine(x,y,sx+i%nx*step,sy+Math.floor(i/nx)*step))return true
   }
   return false
  }
@@ -331,6 +331,44 @@ class Grounds {
   const [,z,kx=0,ky=0]=t.cap;
   return z+kx*(x-t.x)+ky*(y-t.y)
  }
+ static passageDepth=.71;
+ static jambInset=.029;
+ // The graphs are baked before the floors are joined. Remove the few
+ // local edges that would switch surfaces during a same-floor walk.
+ addPassage(link){
+  (this.passages??=[]).push(link);
+  if(!this.net)return;
+  const {sx,sy,step,nx,ny,links}=this.net;
+  const ix=Math.round((link.X-sx)/step),iy=Math.round((link.Y-sy)/step);
+  const reach=Math.ceil((link.width+Grounds.passageDepth)/step)+1;
+  const directions=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]];
+  for(let j=Math.max(0,iy-reach);j<=Math.min(ny-1,iy+reach);j++){
+   for(let i=Math.max(0,ix-reach);i<=Math.min(nx-1,ix+reach);i++){
+    const k=i+j*nx,x=sx+i*step,y=sy+j*step;
+    for(let n=0;n<8;n++)if(links[k]&(1<<n)){
+     const [dx,dy]=directions[n];
+     if(this.crossesPassage(link,x,y,x+dx*step,y+dy*step))links[k]&=~(1<<n)
+    }
+   }
+  }
+ }
+ // Clip a segment to the depth of the door's transfer rectangle, then
+ // test its lateral span. The sill itself is a legal end of either leg.
+ crossesPassage({X,Y,c,s,width},x,y,u,v){
+  const a=(x-X)*c+(y-Y)*s,b=(u-X)*c+(v-Y)*s;
+  if(Math.max(a,b)<=1e-8||Math.min(a,b)>Grounds.passageDepth)return false;
+  const left=(y-Y)*c-(x-X)*s,right=(v-Y)*c-(u-X)*s;
+  const half=width-this.radius-Grounds.jambInset;
+  if(a===b)return Math.min(left,right)<=half&&Math.max(left,right)>=-half;
+  const slope=(right-left)/(b-a);
+  const from=left+(Math.max(1e-8,Math.min(a,b))-a)*slope;
+  const to=left+(Math.min(Grounds.passageDepth,Math.max(a,b))-a)*slope;
+  return Math.min(from,to)<=half&&Math.max(from,to)>=-half
+ }
+ routeLine(x,y,u,v,r){
+  if(this.passages)for(const door of this.passages)if(this.crossesPassage(door,x,y,u,v))return false;
+  return this.line(x,y,u,v,r)
+ }
  // The player and the third-person camera use the same aperture width.
  // The registration area is inside both meshes and ends before the old wall.
  passage(x,y,r){
@@ -339,7 +377,7 @@ class Grounds {
    const {X,Y,c,s,width}=link,dx=x-X,dy=y-Y;
    if(Math.abs(dx)>2.5||Math.abs(dy)>2.5)continue;
    const t=dx*c+dy*s;
-   if(t>1e-8&&t<=.71&&Math.abs(dy*c-dx*s)<=width-r-.029)return link
+   if(t>1e-8&&t<=Grounds.passageDepth&&Math.abs(dy*c-dx*s)<=width-r-Grounds.jambInset)return link
   }
  }
  // Two registered floors meet along the threshold. Test the actual next
@@ -350,7 +388,7 @@ class Grounds {
   if(link){
    const {next,top}=link;
    if(Math.abs(this.floor(x,y)-next.floor(x,y))>.24||p.z+1.776>top)return false;
-   if(next.travel(p,x,y,true)){p.surface=next;return true}
+   if(next.travel(p,x,y,true)){p.surface=next;p.lastPassage=link.id;return true}
    return false
   }
   let h=this.floor(x,y),support=null;
@@ -416,7 +454,7 @@ class Grounds {
  }
  route(A,B){
   // A* searches all exterior paving and grass. Verify diagonal clearance between nodes.
-  if(this.line(...A,...B))return [A,B];
+  if(this.routeLine(...A,...B))return [A,B];
   const {step,sx,sy,nx,ny,links}=this.net||{step:1.12,sx:-387,sy:-251,nx:638,ny:503},size=nx*ny;
   const gx=i=>sx+i%nx*step,gy=i=>sy+Math.floor(i/nx)*step,ind=(x,y)=>Math.round((y-sy)/step)*nx+Math.round((x-sx)/step);
   if(!this.cache||this.cache.dist.length!==size)this.cache={flags:new Int8Array(size),prev:new Int32Array(size),dist:new Float32Array(size)};
@@ -427,13 +465,13 @@ class Grounds {
   let start=ind(...A);
   for(let iy=-2;iy<=2;iy++)for(let ix=-2;ix<=2;ix++){
    let n=start+ix+iy*nx,x=gx(n),y=gy(n);
-   if((!links||links[n])&&this.line(...A,x,y,this.radius)){let d=Math.hypot(x-A[0],y-A[1]);dist[n]=d;push(n,d+Math.hypot(x-B[0],y-B[1]))}
+   if((!links||links[n])&&this.routeLine(...A,x,y,this.radius)){let d=Math.hypot(x-A[0],y-A[1]);dist[n]=d;push(n,d+Math.hypot(x-B[0],y-B[1]))}
   }
   const neigh=[1,-1,nx,-nx,nx+1,nx-1,-nx+1,-nx-1];
   while(open.length&&vis<size){
    const k=pop();if(flags[k]===2)continue;flags[k]=2;vis++;
    let x=gx(k),y=gy(k),d=Math.hypot(x-B[0],y-B[1]);
-   if(d<2.9&&this.line(x,y,...B)){end=k;best=dist[k]+d;break}
+   if(d<2.9&&this.routeLine(x,y,...B)){end=k;best=dist[k]+d;break}
    for(let j=0;j<8;j++){
     if(links&&!(links[k]&(1<<j)))continue;
     let c=k+neigh[j];if(c<0||c>=size||flags[c]<0||flags[c]===2)continue;
@@ -441,13 +479,13 @@ class Grounds {
     let u=gx(c),v=gy(c);
     if(!links&&!flags[c]&&!this.stand(u,v)){flags[c]=-1;continue}
     flags[c]=1;
-    if(!links&&!this.line(x,y,u,v))continue;
+    if(!links&&!this.routeLine(x,y,u,v))continue;
     prev[c]=k;dist[c]=val;push(c,val+1.06*Math.hypot(u-B[0],v-B[1]))
    }
   }
   if(end<0||!isFinite(best))return null;
   let raw=[B];for(let i=end;i>=0;i=prev[i])raw.push([gx(i),gy(i)]);raw.push(A);raw.reverse();
-  let result=[A];for(let i=0;i<raw.length-1;){let j=i+1;for(let k=j+1;k<Math.min(raw.length,i+56);k++){if(!this.line(...raw[i],...raw[k]))break;j=k}result.push(raw[j]);i=j}
+  let result=[A];for(let i=0;i<raw.length-1;){let j=i+1;for(let k=j+1;k<Math.min(raw.length,i+56);k++){if(!this.routeLine(...raw[i],...raw[k]))break;j=k}result.push(raw[j]);i=j}
   return result
  }
 }

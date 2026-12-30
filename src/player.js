@@ -4,7 +4,7 @@
 class Walker {
  constructor(surface,events=()=>{}){this.surface=surface;this.event=events;this.warp(0,0,0,0,0)}
  warp(x,y,yaw=0,pitch=0,z){
-  this.x=x;this.y=y;this.support=null;this.h=z??this.surface.floor(x,y);this.z=this.h;this.eye=this.z+1.58;
+  this.x=x;this.y=y;this.support=null;this.lastPassage=null;this.h=z??this.surface.floor(x,y);this.z=this.h;this.eye=this.z+1.58;
   this.pivot=this.h;this.yaw=yaw;this.pitch=pitch;this.facing=yaw;this.vx=0;this.vy=0;this.vz=0;
   this.phase=0;this.stride=0;this.speed=0;this.grounded=true;this.landing=0;this.queue=0;this.bob=0;this.airTime=0;this.gait=0;this.coyote=.075;this.runMix=0;this.jumpCount=0
  }

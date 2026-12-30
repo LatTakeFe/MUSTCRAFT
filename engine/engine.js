@@ -124,7 +124,10 @@ class CampusRenderer {
  }
  present(){
   const r=this.renderer,c=this.camera;r.info.reset();
+  // Do not bake moving students into the cached reflection passes.
+  if(this.life)this.life.group.visible=false;
   if(this.venues.active){this.venues.reflect();this.pond.seen=false}else{this.reflection.refresh();this.pond.update()}
+  this.life?.show(c);
   const draw=()=>this.visibility.render(r,this.scene,c);
   if(!this.post||!this.contact||this.fly){draw();return}
   const {s,c:overlay,buf,u}=this.post, w=r.domElement.width,h=r.domElement.height;
@@ -359,6 +362,7 @@ class CampusRenderer {
  }
  mesh(buffer,start,it,palette,lean){
   const [name,off,nv,nt,ni,detail,collection,sprays]=it,m=start+off,T=THREE;
+  if(/^Pedestrian 0[0-9]$/.test(name))return;
   const Index=this.meta.version>=3?Uint16Array:Uint8Array,stride=palette.length;
   const coords=new Int32Array(buffer,m,nv*3),tri=new Uint32Array(buffer,m+nv*12,nt*3),
    copies=new Float32Array(buffer,m+nv*12+nt*12,ni*7),mat=new Index(buffer,m+nv*12+nt*12+ni*28,nt);

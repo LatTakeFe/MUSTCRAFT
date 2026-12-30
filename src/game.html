@@ -20,7 +20,7 @@
  <div id="startBox"><button id="start" class="play"><span class="spark"></span><svg><use href="#i-play"/></svg><span id="playLabel">开始游戏</span><span class="spark"></span></button>
  <div id="load" hidden><div><i></i></div><span id="loadNote" role="status">准备校园</span></div>
  </div>
- <div id="titleInfo"><span>MUSTCRAFT <b>·</b> 0.6.0</span><span class="signature"><i>by</i> <strong>LatTakeFe</strong></span></div>
+ <div id="titleInfo"><span>MUSTCRAFT <b>·</b> 0.7.0</span><span class="signature"><i>by</i> <strong>LatTakeFe</strong></span></div>
  <div id="markZoom" hidden role="dialog" aria-label="澳門科技大學校徽"><button id="dismissSeal" aria-label="收起校徽"><svg><use href="#i-close"/></svg></button><img alt="校徽 · 意誠格物"></div>
 </section>
 <script>
@@ -88,14 +88,23 @@ window.firstLaunch={clicked:false,ready:false,failed:false};
  <section id="atlas" class="panel" hidden role="dialog" aria-label="校园地图">
   <div class="mapPaper"><canvas id="map" aria-label="可拖动、缩放和点选位置的校园地图"></canvas>
    <div class="mapBtnStack"><button id="mapPlus" aria-label="放大地图"><svg><use href="#i-plus"/></svg></button><button id="mapMinus" aria-label="缩小地图"><svg><use href="#i-minus"/></svg></button><button id="mapFocus" aria-label="定位自己"><svg><use href="#i-target"/></svg></button><button id="mapReset" aria-label="查看全图"><svg><use href="#i-fit"/></svg></button></div>
-   <button id="floorTitle" hidden aria-label="返回校园全图"><svg><use href="#i-back"/></svg><span></span></button>
+   <div id="mapLayers">
+    <button id="floorTitle" hidden aria-label="返回校园全图" title="返回校园全图"><svg><use href="#i-back"/></svg>全图</button>
+    <label class="mapSelect"><svg><use href="#i-grid"/></svg><select id="mapFloor" aria-label="切换楼层"><option value="">楼层 · 校园全图</option></select></label>
+   </div>
+   <div id="mapKey"><span>自己</span><span>出入口</span><span>打卡</span></div>
    <button id="exitRoute" hidden><svg><use href="#i-route"/></svg>导航到出口</button>
    <button class="mapFly" id="flyBtn"><svg><use href="#i-fly"/></svg>鸟瞰校园</button>
   </div>
   <aside id="mapSidebar"><header><svg><use href="#i-map"/></svg><h2>校园地图</h2><span class="stretch"></span><button class="close" aria-label="关闭地图"><svg><use href="#i-close"/></svg></button></header>
   <label class="search"><svg><use href="#i-search"/></svg><input type="search" id="query" aria-label="搜索地点" placeholder="搜索楼号或校园地标" autocomplete="off"></label>
   <div id="tabs" class="tabs"><button data-tab="all" class="on">全部</button><button data-tab="new">新区域</button><button data-tab="photo">打卡点</button></div>
-  <div id="list"></div><div id="pin"><strong>在地图上选择落点</strong><small>选择地标，或点选图中的可走位置</small></div>
+  <div id="mapFilters">
+   <label class="mapSelect"><svg><use href="#i-tune"/></svg><select id="mapCategory" aria-label="地点分类"><option value="">全部分类</option></select></label>
+   <button id="mapUnpack" hidden><svg><use href="#i-back"/></svg>返回列表</button>
+   <span class="stretch"></span><span id="mapCount" aria-live="polite"></span>
+  </div>
+  <div id="list"></div><div id="pin"><strong>点数字展开地点</strong><small>也可以直接在图上点选可走的位置</small></div>
   <div id="chosen" hidden><div><strong id="chosenTitle"></strong><small id="chosenInfo"></small></div><div class="actions"><button id="routeTo" class="secondary"><svg><use href="#i-route"/></svg>导航</button><button id="teleport" class="primary"><svg><use href="#i-plane"/></svg>传送</button></div></div>
   </aside></section>
  <section id="menu" class="panel sheet" hidden role="dialog" aria-label="游戏菜单">
@@ -106,7 +115,6 @@ window.firstLaunch={clicked:false,ready:false,failed:false};
    <div id="controlList"></div>
    <div class="two"><button id="backHome" class="line"><svg><use href="#i-home"/></svg>返回标题</button><button class="fullBtn line" aria-label="全屏"><svg><use href="#i-fs"/></svg><span>全屏</span></button><button class="soundBtn line"><svg><use href="#i-audio"/></svg><span>音效</span></button></div>
    <div id="saveInfo"></div>
-   <p id="mapCredit">非官方校园项目　·　地图数据 © <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer" target="_blank">OpenStreetMap 贡献者</a> (ODbL)</p>
   </div>
  </section>
  <section id="settings" class="panel sheet" hidden role="dialog" aria-label="游戏设置"><header><svg><use href="#i-tune"/></svg><h2>游戏设置</h2><span class="stretch"></span><span class="signature"><i>by</i> <strong>LatTakeFe</strong></span><button class="close" aria-label="关闭设置"><svg><use href="#i-close"/></svg></button></header><div class="menuContent" id="prefs"></div></section>

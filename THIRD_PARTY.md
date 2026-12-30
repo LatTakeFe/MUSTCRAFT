@@ -21,6 +21,12 @@ MUSTCRAFT is an independent game set on a reconstruction of the Macau University
 
 University marks belong to their respective rights holders. The title screen and Block R lobby use the emblem from the [admissions guide](https://portal.dsedj.gov.mo/webdsejspace/site/ees/uploads/U08_guide.pdf#page=1). OpenAI ImageGen produced the title illustration from campus references. The 3D screenshots are real-time game captures. This project makes no claim of university endorsement or permission for third-party reuse of the marks.
 
+## 环境声与脚步 · Ambience and footsteps
+
+树叶与鸟鸣、夜虫、水声和鞋底拟音由 OpenAI Sound 为本项目生成。游戏通过 Web Audio 控制声音的时机、距离、方向和地面材质变化。[运行音频](assets/audio/)随游戏一起打包。
+
+OpenAI Sound generated the leaves and birds, night insects, pond ambience and shoe sounds for MUSTCRAFT. The game uses Web Audio for timing, distance, direction and variations across surfaces. The [audio files](assets/audio/) are bundled into the game.
+
 ## 三维渲染 · Rendering
 
 [Three.js](https://threejs.org/) is bundled locally. The [MIT license and copyright notice](engine/THREE-LICENSE.txt) are included in the standalone HTML.

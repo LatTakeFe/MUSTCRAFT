@@ -24,8 +24,8 @@ class LevelNetwork{
      if(Math.hypot(x-a,y-b)>.001||Math.abs(campus.floor(x,y)-floor.floor(a,b))>.09)throw Error('门槛未对齐 '+port.id);
      street.walk=landing.walk=true;
      const link={id:port.id,X:x,Y:y,width:half,top};
-     campus.passages.push({...link,c,s,next:floor});
-     (floor.passages??=[]).push({...link,c:-c,s:-s,next:campus})
+     campus.addPassage({...link,c,s,next:floor});
+     floor.addPassage({...link,c:-c,s:-s,next:campus})
     }
    }
   }
@@ -112,7 +112,7 @@ class LevelNetwork{
   return winner
  }
  // North-up room plan uses the exact clearance and table geometry.
- plan(c,g,xy,k,mini,hit){
+ plan(c,g,xy,k,mini){
   const d=g.level;if(!d)return;
   const pal={bed:'#82b578',table:'#bf8050',seat:'#6c9dc6',column:'#647d8c',wall:'#8d9ea4',line:'#fff9e8',floor:'#e2c59d',stage:'#8a9ba1',rug:'#84adc2',stair:'#b1b4ab',stand:'#7b94a9',glass:'#83c2ca'};
   c.save();c.lineJoin='round';c.beginPath();
@@ -135,14 +135,107 @@ class LevelNetwork{
    }
    c.restore()
   }
-  for(const p of this.ports)if(p.level===d.id){
+  if(mini)for(const p of this.ports)if(p.level===d.id){
    const q=p.landing,[x,y]=xy(q.x,q.y);c.fillStyle='#23795f';c.strokeStyle='white';c.lineWidth=mini?3:1.5;
    const a=mini?10:6;c.fillRect(x-a,y-a,2*a,2*a);c.strokeRect(x-a,y-a,2*a,2*a);
    c.font='bold '+(mini?18:12)+'px system-ui';c.textAlign='center';c.textBaseline='middle';
    c.strokeText('出口',x,y-a-11);c.fillText('出口',x,y-a-11);
-   if(hit)hit.push([x,y,q])
   }
   c.restore()
+ }
+}
+// Compute the same walk as the HUD without doing a campus-wide A* search
+// for each row on the UI thread. The portable file can make its own worker
+// from the exact classes loaded above, even when the machine is offline.
+function walkingWorker(){
+ let network;
+ self.onmessage=({data})=>{
+  if(data.map){
+   network=new LevelNetwork(new Grounds(data.map,data.contacts).useGraph(data.nav));
+   return
+  }
+  const route=network.itinerary(data.start,data.end);
+  self.postMessage(route?.metres??null)
+ }
+}
+class WalkingDistances{
+ constructor(atlas){
+  this.atlas=atlas;
+  this.cache=new Map();
+  this.rows=[];
+  this.current=null;
+  $('list').addEventListener('scroll',()=>this.prioritize(),{passive:true})
+ }
+ init(){
+  if(this.worker||this.fallback)return;
+  try{
+   const source=[StreetSurface,Grounds,LevelNetwork].map(c=>c.toString()).join('\n')+
+    '\n;('+walkingWorker.toString()+')()';
+   const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+   try{this.worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
+   this.worker.onmessage=e=>this.finish(e.data);
+   this.worker.onerror=e=>{e.preventDefault();this.useFallback(e.message)};
+   this.worker.postMessage({map:this.atlas.g.map,contacts:BAG.contacts,nav:BAG.nav})
+  }catch(error){this.useFallback(error)}
+ }
+ useFallback(error){
+  console.warn('后台寻路不可用，改为逐项计算步行路线',error);
+  this.worker?.terminate();this.worker=null;this.fallback=true;
+  if(this.current){this.current=null;this.prioritize()}
+ }
+ setList(rows){
+  const start=this.atlas.walkStart();
+  const key=start&&[start.level||'',start.x,start.y].join('/');
+  if(this.key!==key)this.cache.clear();
+  this.key=key;this.start=start;this.rows=rows;this.visible=[];
+  for(const row of rows)this.paint(row);
+  this.prioritize()
+ }
+ paint({end,node}){
+  const metres=this.start?this.cache.get(end):null;
+  node.textContent=metres===undefined?'步行 …':metres===null?'仅传送':'步行 '+Math.round(metres)+' m'
+ }
+ select(end,node){
+  this.selected=end?{end,node}:null;
+  if(end)this.paint(this.selected);
+  this.pump()
+ }
+ prioritize(){
+  if(this.frame||S.panel!=='atlas')return;
+  this.frame=requestAnimationFrame(()=>{
+   this.frame=0;
+   if(S.panel!=='atlas')return;
+   const box=$('list').getBoundingClientRect();
+   this.visible=this.rows.filter(row=>{
+    const r=row.node.getBoundingClientRect();
+    return r.bottom>box.top&&r.top<box.bottom
+   });
+   this.pump()
+  })
+ }
+ pump(){
+  if(this.current||!this.start||S.panel!=='atlas')return;
+  const needs=row=>row&&!this.cache.has(row.end);
+  const row=needs(this.selected)?this.selected:this.visible?.find(needs)||
+   (!this.fallback&&this.rows.find(needs));
+  if(!row)return;
+  this.init();
+  const job=this.current={start:this.start,end:row.end,key:this.key};
+  if(this.worker)this.worker.postMessage(job);
+  else requestAnimationFrame(()=>{
+   if(S.panel==='atlas'&&job.key===this.key)
+    this.finish(this.atlas.levels.itinerary(job.start,job.end)?.metres??null);
+   else{this.current=null;this.pump()}
+  })
+ }
+ finish(metres){
+  const job=this.current;this.current=null;
+  if(job.key===this.key){
+   this.cache.set(job.end,metres);
+   for(const row of this.rows)if(row.end===job.end)this.paint(row);
+   if(this.selected?.end===job.end)this.paint(this.selected)
+  }
+  this.pump()
  }
 }
 if(typeof module!=='undefined')module.exports=LevelNetwork;

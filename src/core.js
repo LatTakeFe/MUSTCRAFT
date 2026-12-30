@@ -18,12 +18,22 @@ const STORAGE='mustcraft.v1.',storeGame={
  read(k,fallback){try{let val=localStorage.getItem(STORAGE+k);return val==null?fallback:JSON.parse(val)}catch(e){this.available=false;return fallback}},
  write(k,v){try{localStorage.setItem(STORAGE+k,JSON.stringify(v));return true}catch(e){this.available=false;return false}}
 };
-const prefs=Object.assign({third:false,sfx:true,quality:'auto',sense:1,bob:!matchMedia('(prefers-reduced-motion:reduce)').matches,style:'summer',hints:true,ambient:true,lock:false},storeGame.read('settings',{}));
+const prefs=Object.assign({third:false,sfx:true,students:true,quality:'auto',sense:1,bob:!matchMedia('(prefers-reduced-motion:reduce)').matches,style:'summer',hints:true,ambient:true,lock:false},storeGame.read('settings',{}));
 // Each new game starts at eye level, including after an earlier third-person session.
 prefs.third=false;
 const remember=()=>{const {third,...settings}=prefs;storeGame.write('settings',settings)};
-const STYLE0={hair:0,hue:0,tone:1,shirt:0,bag:0,eye:0,face:1,glasses:0};
-let look=Object.assign({},STYLE0,storeGame.read('look',{}));
+const STYLE0={hair:0,hue:0,tone:1,shirt:0,bag:0,eye:0,face:1,glasses:0,
+ eyeShape:0,spacing:0,brow:0,mouth:0,detail:0,clip:1,outfit:4,pants:3,gear:3};
+// The option catalogue loads after core. Use the same bounds for saves and NPCs.
+function validLook(raw,options){
+ const result={...STYLE0};
+ for(const [key,,choices] of options){
+  const i=raw?.[key];
+  if(Number.isInteger(i)&&i>=0&&i<choices.length)result[key]=i;
+ }
+ return result
+}
+let look=storeGame.read('look',{});
 const S={mode:'title',panel:'',back:'',phase:0,air:false,dash:false,locked:false,dirty:true,tk:0,ready:false,place:null,stamp:null,goal:null,journey:null,route:null,progress:new Set(storeGame.read('stamps',[])),jump:0,walked:0,processed:false,input:false,quiet:false,lookAt:null,portrait:portraitQuery.matches,age:0,sticky:0};
 const keys=new Set(),joy={x:0,y:0,id:null},air={x:-34,y:23,yaw:.36,elevation:.92,radius:522};
 const touch=matchMedia('(pointer:coarse)').matches;
@@ -45,6 +55,7 @@ const sfx={
  ctx:null,ready(){if(!prefs.sfx)return;try{if(!this.ctx){let Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;const c=this.ctx=new Audio();this.noise=c.createBuffer(1,c.sampleRate*.6,c.sampleRate);let a=this.noise.getChannelData(0),random=rng(87);for(let i=0;i<a.length;i++)a[i]=random()*2-1}if(this.ctx.state==='suspended')this.ctx.resume().catch(()=>{})}catch(error){console.warn('本机暂时无法播放音效',error)}},
  sound(k){
   const c=this.ctx;if(!prefs.sfx||!c||c.state!=='running'||document.hidden||S.portrait)return;
+  if(this.campus?.effect(k))return;
   const t=c.currentTime;
   function pulse(hz,to,g,d,wait=0,type='sine'){
    let o=c.createOscillator(),f=c.createGain();o.type=type;o.frequency.setValueAtTime(hz,t+wait);o.frequency.exponentialRampToValueAtTime(to,t+wait+d);f.gain.setValueAtTime(.00005,t+wait);f.gain.linearRampToValueAtTime(g,t+wait+.006);f.gain.exponentialRampToValueAtTime(.00005,t+wait+d);o.connect(f);f.connect(c.destination);o.start(t+wait);o.stop(t+wait+d+.016)
