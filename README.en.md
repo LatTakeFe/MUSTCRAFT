@@ -5,13 +5,17 @@
 <h1 align="center"><img src="src/wordmark.svg" width="380" alt="MUSTCRAFT"></h1>
 <p align="center"><strong>Explore the campus of Macau University of Science and Technology</strong><br>by <strong>LatTakeFe</strong>　·　v0.7.0　·　Unofficial fan project</p>
 
+<p align="center">
+  <strong><a href="https://mustcraft.vercel.app/">🎮 Play online</a></strong>　·　<a href="https://github.com/LatTakeFe/MUSTCRAFT/releases/download/v0.7.0/MUSTCRAFT.html">Download for offline play</a>
+</p>
+
 [![An in-game aerial view of the running track, stands and campus buildings](docs/screenshots/campus.jpg)](docs/screenshots/campus.jpg)
 
 Start in Library Square, follow the wooden deck past the koi pond and look for the red side door. From the terrace, pick out the grandstand across the field. Then head over to Block I and see if you can spot where you were standing.
 
 MUSTCRAFT is a single-player 3D browser game. Explore on foot, change your outfit, jump onto low walls and take photos. Follow walking routes or fast travel to **117 destinations** and collect **11 photo stamps** along the way.
 
-**[Download the game](https://github.com/LatTakeFe/MUSTCRAFT/releases/download/v0.7.0/MUSTCRAFT.html)**　·　[Release notes and checksum](https://github.com/LatTakeFe/MUSTCRAFT/releases/tag/v0.7.0)　·　[24 screenshots](docs/GALLERY.md)　·　[Campus map](docs/screenshots/campus-map.jpg)　·　[Credits](THIRD_PARTY.md)
+[Release notes and checksum](https://github.com/LatTakeFe/MUSTCRAFT/releases/tag/v0.7.0)　·　[24 screenshots](docs/GALLERY.md)　·　[Campus map](docs/screenshots/campus-map.jpg)　·　[Credits](THIRD_PARTY.md)
 
 ## Play
 

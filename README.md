@@ -5,13 +5,17 @@
 <h1 align="center"><img src="src/wordmark.svg" width="380" alt="MUSTCRAFT"></h1>
 <p align="center"><strong>澳门科技大学校园探索游戏</strong><br>by <strong>LatTakeFe</strong>　·　v0.7.0　·　非官方作品</p>
 
+<p align="center">
+  <strong><a href="https://mustcraft.vercel.app/">🎮 在线试玩</a></strong>　·　<a href="https://github.com/LatTakeFe/MUSTCRAFT/releases/download/v0.7.0/MUSTCRAFT.html">下载离线版</a>
+</p>
+
 [![游戏内鸟瞰校园，田径场位于教学楼、看台和体育馆之间](docs/screenshots/campus.jpg)](docs/screenshots/campus.jpg)
 
 从 N 座图书馆广场出发，沿着锦鲤池的木平台走到红色侧门。上露台看一眼操场，再去 I 座看台，从跑道对面找找刚才站过的地方。
 
 MUSTCRAFT 是一款单人 3D 浏览器游戏。你可以自由走动、跑跳、换装、拍照，在 **117 个地图落点**之间导航或传送，沿途收集 **11 枚摄影印记**。
 
-**[下载游戏](https://github.com/LatTakeFe/MUSTCRAFT/releases/download/v0.7.0/MUSTCRAFT.html)**　·　[版本说明与校验文件](https://github.com/LatTakeFe/MUSTCRAFT/releases/tag/v0.7.0)　·　[24 张实机图](docs/GALLERY.md)　·　[校园地图](docs/screenshots/campus-map.jpg)　·　[素材与署名](THIRD_PARTY.md)
+[版本说明与校验文件](https://github.com/LatTakeFe/MUSTCRAFT/releases/tag/v0.7.0)　·　[24 张实机图](docs/GALLERY.md)　·　[校园地图](docs/screenshots/campus-map.jpg)　·　[素材与署名](THIRD_PARTY.md)
 
 ## 开始游戏
 
