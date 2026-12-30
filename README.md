@@ -6,7 +6,7 @@
 <p align="center"><strong>澳门科技大学校园探索游戏</strong><br>by <strong>LatTakeFe</strong>　·　v0.7.0　·　非官方作品</p>
 
 <p align="center">
-  <strong><a href="https://mustcraft.vercel.app/">🎮 在线试玩</a></strong>　·　<a href="https://github.com/LatTakeFe/MUSTCRAFT/releases/download/v0.7.0/MUSTCRAFT.html">下载离线版</a>
+  <strong><a href="https://mustcraft.vercel.app/">🎮 在线试玩</a></strong>　·　<a href="https://github.com/LatTakeFe/MUSTCRAFT/releases/download/v0.7.0/MUSTCRAFT.html">下载离线版</a>　·　<a href="https://github.com/LatTakeFe/MUSTCRAFT/releases/download/v0.7.0/MUSTCRAFT-v0.7.0.blend">下载 Blender 模型</a>
 </p>
 
 [![游戏内鸟瞰校园，田径场位于教学楼、看台和体育馆之间](docs/screenshots/campus.jpg)](docs/screenshots/campus.jpg)
@@ -77,6 +77,18 @@ python3 build.py
 | `T` · `H` · `F` | 时间与天气、隐藏界面、全屏 |
 
 **留住照片。** 浏览器在本机保存照片、印记和设置。换浏览器、移动游戏文件或清理站点数据后，原记录可能无法读取。喜欢的照片可以在相册中下载为 JPEG。
+
+## 编辑校园模型
+
+下载 [MUSTCRAFT-v0.7.0.blend](https://github.com/LatTakeFe/MUSTCRAFT/releases/download/v0.7.0/MUSTCRAFT-v0.7.0.blend)（164.7 MiB），用 Blender 4.5 LTS 打开。42 张贴图已内嵌。顶栏的场景菜单可以切换全校园、P 座二楼、J 座体育馆和 R 座大堂。[文件校验](https://github.com/LatTakeFe/MUSTCRAFT/releases/download/v0.7.0/MUSTCRAFT-v0.7.0.blend.sha256) · [编辑与署名指南](MODEL-LICENSE.md)
+
+改完模型后，欢迎在 [Issues](https://github.com/LatTakeFe/MUSTCRAFT/issues) 附上地点、修改说明和同角度前后截图。游戏读取预先生成的校园数据，直接保存 Blender 文件不会更新游戏、碰撞或导航。
+
+## 使用许可
+
+- **原创程序代码**采用 [MIT](LICENSE)，允许商用。分发代码副本或实质性部分时，请保留版权与许可声明。
+- **原创校园模型**采用 [CC BY-NC-SA 4.0](MODEL-LICENSE.md)。可以非商业使用和改编。分享时请署名 **LatTakeFe**、链接许可并说明改动，分享改编作品须沿用相同许可。
+- 完整游戏包含多种素材。校徽、第三方内容、其他美术与音效的权利范围见[素材与署名](THIRD_PARTY.md)。
 
 ## 开发与检查
 

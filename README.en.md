@@ -6,7 +6,7 @@
 <p align="center"><strong>Explore the campus of Macau University of Science and Technology</strong><br>by <strong>LatTakeFe</strong>　·　v0.7.0　·　Unofficial fan project</p>
 
 <p align="center">
-  <strong><a href="https://mustcraft.vercel.app/">🎮 Play online</a></strong>　·　<a href="https://github.com/LatTakeFe/MUSTCRAFT/releases/download/v0.7.0/MUSTCRAFT.html">Download for offline play</a>
+  <strong><a href="https://mustcraft.vercel.app/">🎮 Play online</a></strong>　·　<a href="https://github.com/LatTakeFe/MUSTCRAFT/releases/download/v0.7.0/MUSTCRAFT.html">Download for offline play</a>　·　<a href="https://github.com/LatTakeFe/MUSTCRAFT/releases/download/v0.7.0/MUSTCRAFT-v0.7.0.blend">Download Blender model</a>
 </p>
 
 [![An in-game aerial view of the running track, stands and campus buildings](docs/screenshots/campus.jpg)](docs/screenshots/campus.jpg)
@@ -77,6 +77,18 @@ A standard day lasts 24 minutes. You can also freeze time, choose clear or overc
 | `T` · `H` · `F` | Time and weather, hide the interface, toggle fullscreen |
 
 **Keep your photos.** The browser saves photos, stamps and preferences locally. Changing browsers, moving the game file or clearing site data can make progress inaccessible. Download any favorites as JPEGs from the album.
+
+## Edit the campus
+
+Open [MUSTCRAFT-v0.7.0.blend](https://github.com/LatTakeFe/MUSTCRAFT/releases/download/v0.7.0/MUSTCRAFT-v0.7.0.blend) (164.7 MiB) in Blender 4.5 LTS. All 42 images are packed. The scene menu switches between the campus, the upper floor of Block P, the Block J gym and the Block R lobby. [Checksum](https://github.com/LatTakeFe/MUSTCRAFT/releases/download/v0.7.0/MUSTCRAFT-v0.7.0.blend.sha256) · [Editing and attribution guide](MODEL-LICENSE.md)
+
+To propose a change, open an [issue](https://github.com/LatTakeFe/MUSTCRAFT/issues) with the location, a short description and matching before and after views. The game loads prebuilt campus data. Saving the Blender file will not update the game, collision surfaces or navigation.
+
+## Licenses
+
+- **Original software** uses the [MIT License](LICENSE), which allows commercial use. Include the copyright and permission notices in copies or substantial portions of the software.
+- **The original campus model** uses [CC BY-NC-SA 4.0](MODEL-LICENSE.md). You may use and adapt it for noncommercial purposes. When sharing, credit **LatTakeFe**, link to the license and indicate changes. Share adaptations under the same license.
+- The game bundles several kinds of content. See [credits and usage](THIRD_PARTY.md) for university marks, third-party materials, other artwork and audio.
 
 ## Build and test
 
